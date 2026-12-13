@@ -31,15 +31,15 @@
   /* ---------- pages ---------- */
   .page{position:absolute;inset:0;visibility:hidden;opacity:0;background:#fff}
   .page.active{visibility:visible;opacity:1;z-index:2}
-  /* page transition: old page eases out while the new one drifts in (cross-fade) */
-  .page.enter{animation:enterR .6s cubic-bezier(.22,.61,.36,1) .08s both}
+  /* page transition: simple cross-fade */
+  .page.enter{animation:enterR .65s ease both}
   .page.enter.back{animation-name:enterL}
-  .page.leave{visibility:visible;z-index:1;pointer-events:none;animation:leaveL .5s cubic-bezier(.4,0,.6,1) both}
+  .page.leave{visibility:visible;z-index:1;pointer-events:none;animation:leaveL .65s ease both}
   .page.leave.back{animation-name:leaveR}
-  @keyframes enterR{from{opacity:0;transform:translateX(42px) scale(.985)}to{opacity:1;transform:none}}
-  @keyframes enterL{from{opacity:0;transform:translateX(-42px) scale(.985)}to{opacity:1;transform:none}}
-  @keyframes leaveL{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-28px) scale(.985)}}
-  @keyframes leaveR{from{opacity:1;transform:none}to{opacity:0;transform:translateX(28px) scale(.985)}}
+  @keyframes enterR{from{opacity:0}to{opacity:1}}
+  @keyframes enterL{from{opacity:0}to{opacity:1}}
+  @keyframes leaveL{from{opacity:1}to{opacity:0}}
+  @keyframes leaveR{from{opacity:1}to{opacity:0}}
   .status{position:absolute;left:0;top:0;width:396px;height:54px;z-index:5;background-size:396px 54px}
   .hdr{position:absolute;left:0;top:54px;width:396px;height:54px;z-index:5;background-size:396px 54px}
   .scroll{position:absolute;left:0;right:0;top:54px;bottom:0;overflow-y:auto;overflow-x:hidden;
@@ -85,8 +85,8 @@
   .ads img{position:absolute;top:4px;width:299px;height:auto}
 
   /* ---------- loading ---------- */
-  #loading{position:absolute;inset:0;z-index:50;background:#fff;transition:opacity .8s ease, transform .8s cubic-bezier(.22,.61,.36,1)}
-  #loading.out{opacity:0;transform:scale(1.04);pointer-events:none}
+  #loading{position:absolute;inset:0;z-index:50;background:#fff;transition:opacity .7s ease}
+  #loading.out{opacity:0;pointer-events:none}
   #loading .bg{position:absolute;left:0;top:3px;width:396px}
   #loading .dot{position:absolute;animation:hop 1.05s ease-in-out infinite}
   @keyframes hop{0%,55%,100%{transform:translateY(0)}22%{transform:translateY(-6px)}40%{transform:translateY(0)}}
@@ -277,7 +277,7 @@ const IMG={"a/banner1.png":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqUAAA
       void old.offsetWidth;
       old.classList.add('leave'); if(back) old.classList.add('back');
       clearTimeout(old._lt);
-      old._lt=setTimeout(()=>{ if(!old.classList.contains('active')) old.classList.remove('leave','back'); },620);
+      old._lt=setTimeout(()=>{ if(!old.classList.contains('active')) old.classList.remove('leave','back'); },700);
     }
     next.classList.remove('leave','back'); clearTimeout(next._lt); void next.offsetWidth;
     next.querySelector('.scroll').scrollTop=0;
